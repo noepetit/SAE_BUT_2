@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'site_url' => 'https://cybercigales.alwaysdata.net',
-    'mail_from' => 'cybercigales@alwaysdata.net'
+    'site_url' => 'https://cyberscape.alwaysdata.net',
+    'mail_from' => 'cyberscape@alwaysdata.net'
 ];

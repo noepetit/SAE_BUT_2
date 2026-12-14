@@ -124,7 +124,7 @@ class ResetPasswordView
         $content = ob_get_clean();
 
         $layout = new Layout(
-                'Nouveau mot de passe - CyberCigales',
+                'Nouveau mot de passe - CyberScape',
                 $content
         );
 

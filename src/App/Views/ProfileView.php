@@ -38,6 +38,6 @@ class ProfileView
             <button type="submit" name="delete_user" class="btn-danger">Supprimer mon compte.</button>
         </form>
         <?php
-        (new Layout('Mon Profil - CyberCigales', ob_get_clean()))->show();
+        (new Layout('Mon Profil - CyberScape', ob_get_clean()))->show();
     }
 }
