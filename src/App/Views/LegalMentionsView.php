@@ -18,7 +18,7 @@ class LegalMentionsView
                 Ce site est réalisé dans le cadre d'un projet pédagogique de deuxième année
                 de BUT Informatique à l'IUT Aix Marseille.<br>
                 Responsables de la publication : Keokham Rayan, Petit Noé, Reguig Abdelrahmane, Serra Thomas, Tastet Timéo.<br>
-                Contact : <a href="mailto:cybercigales@gmail.com">cybercigales@gmail.com</a>
+                Contact : <a href="mailto:cyberscape@gmail.com">cyberscape@gmail.com</a>
             </p>
 
             <h2>Statut du site</h2>
@@ -83,7 +83,7 @@ class LegalMentionsView
                 « Informatique et Libertés » du 6 janvier 1978, vous disposez d'un droit
                 d'accès, de rectification, d'effacement et d'opposition concernant vos
                 données. Pour l'exercer, contactez-nous à
-                <a href="mailto:cybercigales@gmail.com">cybercigales@gmail.com</a>.
+                <a href="mailto:cyberscape@gmail.com">cyberscape@gmail.com</a>.
                 En cas de désaccord, vous pouvez saisir la
                 <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.
             </p>
@@ -105,7 +105,7 @@ class LegalMentionsView
         <p class="back"><a href="index.php">← Retour à l'accueil</a></p>
 
         <?php
-        (new Layout('Mentions légales - CyberCigales', ob_get_clean()))->show();
+        (new Layout('Mentions légales - CyberScape', ob_get_clean()))->show();
 
     }
 }

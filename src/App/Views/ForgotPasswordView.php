@@ -35,6 +35,6 @@ class ForgotPasswordView
             <p><a href="index.php?action=login">Retour à la connexion</a></p>
         </section>
         <?php
-        (new Layout('Mot de passe oublié - CyberCigales', ob_get_clean()))->show();
+        (new Layout('Mot de passe oublié - CyberScape', ob_get_clean()))->show();
     }
 }

@@ -62,7 +62,7 @@ class ForgotPasswordController
                                 'From' => $config['mail_from'],
                                 'Content-Type' => 'text/plain; charset=UTF-8'
                             ];
-                            $sent = mail($user->email, 'CyberCigales - Mot de passe oublie', $body, $headers);
+                            $sent = mail($user->email, 'CyberScape - Mot de passe oublie', $body, $headers);
                             if (!$sent) {
                                 $resetRepository->deleteToken($tokenHash);
                             }

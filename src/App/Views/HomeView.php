@@ -79,10 +79,10 @@ class HomeView
             <p>CyberScape est une plateforme dédiée à l'apprentissage de la cybersécurité à travers des jeux ludiques. Notre objectif est de rendre l'apprentissage de la cybersécurité accessible pour tous. Site conçu dans le cadre du projet développement web et de la SAE 2ème année.</p>
         </div>
         <div class="about-media">
-            <img src="/Assets/Images/favicon.png" alt="Logo CyberCigales" class="about-img" loading="lazy">
+            <img src="/Assets/Images/favicon.png" alt="Logo CyberScape" class="about-img" loading="lazy">
         </div>
     </section>
         <?php
-        (new Layout('Accueil - CyberCigales', ob_get_clean()))->show();
+        (new Layout('Accueil - CyberScape', ob_get_clean()))->show();
     }
 }
