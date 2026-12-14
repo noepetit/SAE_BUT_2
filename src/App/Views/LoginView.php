@@ -35,6 +35,6 @@ class LoginView
 
         <?php
 
-        (new Layout('Connexion - CyberCigales', ob_get_clean()))->show();
+        (new Layout('Connexion - CyberScape', ob_get_clean()))->show();
     }
 }
