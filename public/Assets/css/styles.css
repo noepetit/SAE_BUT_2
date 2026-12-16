@@ -418,9 +418,11 @@ header .site-title:hover {
     padding: 0.5rem 1.1rem;
 }
 
-/* Menu burger (visible uniquement sur mobile) :
-   la case reste focalisable au clavier, mais invisible */
+/* Menu burger (visible uniquement sur mobile).
+   Desktop et tablette : la case est totalement masquée, comme son libellé (le burger).
+   Mobile : la case devient invisible mais focalisable au clavier (voir le media 767px). */
 .menu-toggle {
+    display: none;
     position: absolute;
     width: 1px;
     height: 1px;
@@ -487,6 +489,10 @@ header .site-title:hover {
 
     .burger-btn {
         display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     /* Burger en croix « X » quand le menu est ouvert */
