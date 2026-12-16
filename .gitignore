@@ -6,3 +6,5 @@ SAE_BUT_2/.idea/
 .env
 *.db
 config.php
+
+public/Assets/maquette/*
