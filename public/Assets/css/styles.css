@@ -330,25 +330,50 @@ form button:disabled,
 
 /* =====================================================
    HEADER & NAVIGATION (commun à toutes les pages)
+   Desktop : logo | liens centrés | connexion
+   Tablette : logo + connexion, liens sur une 2e ligne
+   Mobile : logo + burger (checkbox + label, sans JavaScript)
    ===================================================== */
 
 header {
     background: var(--bg);
-    border-bottom: 1px solid var(--gray);
-    padding: 1rem 2rem;
+    border-bottom: var(--border-width) solid var(--ink);
+    padding: 1rem 1.5rem;
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem 2rem;
 }
 
-/* Logo */
-header h1,
+/* Contenu du header aligné sur la largeur max du site (1200px) */
+@media (min-width: 1248px) {
+    header {
+        padding-left: calc(50% - 576px);
+        padding-right: calc(50% - 576px);
+    }
+}
+
+/* Logo : « Cyber » + « Scape » sur bloc violet */
 header .site-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
     margin: 0;
-    font-size: 2rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+}
+
+header .site-title span {
+    background: var(--violet);
+    color: var(--ink);
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+}
+
+header .site-title:hover {
     color: var(--ink);
 }
 
@@ -358,46 +383,70 @@ header .site-title {
     gap: 1.75rem;
 }
 
-.nav-menu a {
-    font-size: 1rem;
-    color: var(--muted);
-    padding: 0.25rem 0;
-    border-bottom: 2px solid transparent;
+/* Liens principaux centrés entre le logo et la connexion */
+.nav-menu:not(.nav-auth) {
+    flex: 1;
+    justify-content: center;
 }
 
-/* Survol des liens simples */
+.nav-menu a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+    border-bottom: 4px solid transparent;
+    padding-top: 4px;
+}
+
 .nav-menu a:not(.btn):hover {
     color: var(--ink);
+    border-bottom-color: var(--gray);
+}
+
+/* Page active : soulignée en rose */
+.nav-menu a[aria-current="page"]:not(.btn) {
     border-bottom-color: var(--pink);
 }
 
-/* Bouton "Inscription" du header */
+/* Bouton « S'inscrire » du header */
 .nav-menu a.btn {
+    min-height: 44px;
     padding: 0.5rem 1.1rem;
-    font-size: 1rem;
-    color: var(--ink);
-    border: 1px solid var(--violet-light);
 }
 
-/* Menu burger (visible uniquement sur mobile, voir le media 768px) */
+/* Menu burger (visible uniquement sur mobile) :
+   la case reste focalisable au clavier, mais invisible */
 .menu-toggle {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
 }
 
 .burger-btn {
     position: relative;
     display: none;
     flex-direction: column;
-    justify-content: space-between;
-    width: 28px;
-    height: 20px;
+    justify-content: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    padding: 0 11px;
     cursor: pointer;
-    background: transparent;
-    border: none;
-    padding: 0;
+    background: var(--bg);
+    border: var(--border-width) solid var(--ink);
+    border-radius: var(--radius);
 }
 
-.burger-btn span {
+.burger-btn span:not(.sr-only) {
     display: block;
     width: 100%;
     height: 3px;
@@ -405,6 +454,106 @@ header .site-title {
     border-radius: 2px;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
+
+/* Focus clavier sur la case : affiché sur le bouton burger */
+.menu-toggle:focus-visible + .burger-btn {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+/* Tablette : logo + connexion sur la 1re ligne, liens sur la 2e */
+@media (max-width: 1024px) {
+    .nav-auth {
+        margin-left: auto;
+    }
+
+    .nav-menu:not(.nav-auth) {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+    }
+}
+
+/* Mobile : burger, menu replié par défaut */
+@media (max-width: 767px) {
+    header {
+        padding: 0.75rem 1.25rem;
+        justify-content: space-between;
+        row-gap: 0;
+    }
+
+    .burger-btn {
+        display: flex;
+    }
+
+    /* Burger en croix « X » quand le menu est ouvert */
+    .menu-toggle:checked + .burger-btn span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle:checked + .burger-btn span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked + .burger-btn span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .nav-menu,
+    .nav-menu:not(.nav-auth) {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-left: 0;
+    }
+
+    .nav-auth {
+        order: 4;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Menu ouvert quand la case est cochée */
+    .menu-toggle:checked ~ .nav-menu {
+        display: flex;
+        animation: menuFadeIn 0.25s ease-out forwards;
+    }
+
+    .nav-menu:not(.nav-auth) {
+        margin-top: 1rem;
+        border-top: 1px solid var(--gray);
+    }
+
+    .nav-menu a:not(.btn) {
+        padding: 0.75rem 0.25rem;
+        border-bottom: 1px solid var(--gray);
+    }
+
+    .nav-menu a[aria-current="page"]:not(.btn) {
+        border-bottom: 4px solid var(--pink);
+    }
+
+    /* Bouton « S'inscrire » pleine largeur en bas du menu */
+    .nav-menu a.btn {
+        margin-top: 1rem;
+        min-height: 48px;
+    }
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* =====================================================
    MAIN (commun à toutes les pages)
@@ -429,39 +578,58 @@ main section:last-of-type {
 
 /* =====================================================
    FOOTER (commun à toutes les pages)
+   Trait clair au-dessus, trois lignes centrées
    ===================================================== */
 
 footer {
     background: var(--bg);
-    border-top: 1px solid var(--gray);
-    color: var(--muted);
+    border-top: var(--border-width) solid var(--ink);
+    color: var(--ink);
+    padding: 1.75rem 1.5rem 2rem;
+    font-size: 0.9375rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
     text-align: center;
-    padding: 2rem;
-    font-size: 0.875rem;
+}
+
+footer p {
+    margin: 0;
+    color: var(--ink);
 }
 
 footer a {
-    color: var(--muted);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--pink);
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 
 /* =====================================================
    BOUTON "RETOUR EN HAUT" (commun à toutes les pages)
+   Rond rose avec une flèche ↑, apparaît au défilement
    ===================================================== */
 
 .scrollTop {
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid var(--gray);
+    z-index: 10;
+    width: 56px;
+    height: 56px;
+    border: var(--border-width) solid var(--ink);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--card);
+    background: var(--pink);
+    color: var(--deep);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -469,11 +637,16 @@ footer a {
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.scrollTop .arrow {
-    border: solid var(--pink);
-    border-width: 0 2px 2px 0;
-    padding: 4px;
-    transform: rotate(-135deg);
+.scrollTop .arrow::before {
+    content: "\2191";
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.scrollTop:hover {
+    color: var(--deep);
+    background: var(--ink);
 }
 
 .scrollTop.show {
@@ -481,6 +654,13 @@ footer a {
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+    .scrollTop {
+        bottom: 1rem;
+        right: 1rem;
+    }
 }
 
 
@@ -804,18 +984,6 @@ main section.error {
 
 @media (max-width: 1024px) {
 
-    header {
-        flex-wrap: wrap;
-    }
-
-    /* Les liens passent sur une 2e ligne sous le logo */
-    .nav-menu {
-        order: 3;
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 1.25rem;
-    }
-
     h1 {
         font-size: 2.75rem;
     }
@@ -834,9 +1002,6 @@ main section.error {
     .item1{
         padding-top: 0;
     }
-    .nav-auth a.btn {
-        margin-top: 0;
-    }
 
     .item1{
         padding-top: 1rem;
@@ -848,10 +1013,10 @@ main section.error {
 
 
 /* =====================================================
-   RESPONSIVE : MOBILE (max-width: 768px)
+   RESPONSIVE : MOBILE (max-width: 767px)
    ===================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
 
     main {
         padding: 2rem 1.25rem;
@@ -869,11 +1034,6 @@ main section.error {
         font-size: 1.25rem;
     }
 
-    header {
-        padding: 1rem 1.25rem;
-        row-gap: 0;
-    }
-
     /* Accueil : tout passe sur une seule colonne */
     .services-grid,
     .about-section {
@@ -885,91 +1045,8 @@ main section.error {
         grid-template-columns: 1fr;
     }
 
-    .scrollTop {
-        bottom: 1rem;
-        right: 1rem;
-    }
-
     .form-row {
         grid-template-columns: 1fr;
-    }
-
-    /* --- Menu burger --- */
-
-    .burger-btn {
-        display: flex;
-    }
-
-    /* Animation du burger en croix "X" quand le menu est ouvert */
-    .menu-toggle:checked + .burger-btn span:nth-child(1) {
-        transform: translateY(8.5px) rotate(45deg);
-    }
-
-    .menu-toggle:checked + .burger-btn span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .menu-toggle:checked + .burger-btn span:nth-child(3) {
-        transform: translateY(-8.5px) rotate(-45deg);
-    }
-
-    /* Menu masqué par défaut, liens empilés verticalement */
-    .nav-menu {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding-top: 0.5rem;
-        border-top: 1px solid var(--gray);
-    }
-
-    /* Menu ouvert quand la checkbox est cochée */
-    .menu-toggle:checked ~ .nav-menu {
-        display: flex;
-        animation: menuFadeIn 0.25s ease-out forwards;
-    }
-
-    @keyframes menuFadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(-6px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .nav-menu a:not(.btn) {
-        padding: 0.85rem 0.5rem;
-        border-bottom: 1px solid var(--gray);
-    }
-
-    /* Bouton Inscription pleine largeur en bas du menu */
-    .nav-menu a.btn {
-        justify-content: center;
-        margin-top: 0.75rem;
-    }
-
-    .nav-menu:not(.nav-auth) {
-        margin-top: 1rem;
-    }
-
-    /* Se connecter / S'inscrire : même ligne, collés sous le trait du menu */
-    .nav-auth {
-        flex-direction: column;
-        gap: 1.5rem;
-        padding-top: 0;
-        border-top: none;
-    }
-
-    .nav-auth a:not(.btn) {
-        border-bottom: none;
-        border-bottom: 1px solid var(--gray);
-    }
-
-    .nav-auth a.btn {
-        margin-top: 0;
     }
 
     .item1{
