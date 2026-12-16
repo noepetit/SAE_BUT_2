@@ -1246,76 +1246,115 @@ form input[type="submit"] {
     width: auto;
 }
 
-.login-container {
-    display: flex;
-    flex-direction: column;
+/* Mise en page commune Connexion / Inscription :
+   titre à gauche, carte formulaire à droite */
+.auth,
+.auth .register-container {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 620px);
+    gap: 3rem;
+    align-items: center;
+}
+
+/* Sur l'inscription, la grille est portée par .register-container */
+.register-section.auth {
+    display: block;
+}
+
+.auth-intro h1 {
+    margin-bottom: 1.25rem;
+}
+
+.auth-card {
     background: var(--card);
     border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card) var(--gray);
-    padding: 1.5rem;
+    padding: 2.5rem 2.25rem;
+}
+
+.auth-card h2 {
+    font-size: 2.5rem;
+}
+
+/* Le conteneur du formulaire n'est plus une carte : c'est .auth-card qui l'est */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.login-container button,
+.register-form input[type="submit"] {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Liens sous le formulaire, centrés ; le lien d'action est rose */
+.auth-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin: 1.75rem 0 0;
+    text-align: center;
+    color: var(--ink);
 }
 
-.login-container button {
-    margin-top: 1rem;
+.auth-links p {
+    margin: 0;
+    color: var(--ink);
 }
 
-.login-container label {
-    font-size: 1rem;
+/* Variante sur une seule ligne (« Déjà inscrit ? Se connecter ») */
+p.auth-links {
+    display: block;
 }
 
 
 /* =====================================================
    PAGE : INSCRIPTION
    ===================================================== */
-.register-container {
-    display: flex;
-    flex-direction: column;
-}
-.register-container label {
-    font-size: 1rem;
-}
-
-.item1{
-    border-bottom: 1px solid var(--gray);
-}
-
-.item1 h2{
-    font-size: 2rem;
-}
-
-.item2{
-    width: 80%;
-    margin-top: 1.5rem;
-    align-self: center;
-    background: var(--card);
-    border: var(--border-width) solid var(--ink);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card) var(--gray);
-    padding: 1.5rem;
-}
 
 .register-form {
-    gap: 0.75rem;
+    gap: 0;
     margin-top: 0.5rem;
 }
 
+/* Espacement régulier : chaque libellé ouvre un nouveau groupe */
+.register-form label {
+    margin: 1rem 0 0.35rem;
+}
+
+.register-form input[type="submit"] {
+    margin-top: 1.5rem;
+}
+
+/* Nom et prénom l'un sous l'autre, comme dans la maquette */
 .form-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 0;
 }
+
 .form-field {
     display: flex;
     flex-direction: column;
 }
+
+/* Messages d'erreur des champs (paragraphes sans classe dans le formulaire) */
+.register-form p {
+    margin: 0.35rem 0 0;
+    color: var(--red);
+    font-weight: 600;
+}
+
 /* Indicateur de force du mot de passe (même rendu que .progress) */
 .password-meter {
     width: 100%;
     height: 14px;
-    margin-top: 10px;
+    margin-top: 0.75rem;
     background-color: var(--deep);
     border: 2px solid var(--ink);
     border-radius: 999px;
@@ -1329,19 +1368,56 @@ form input[type="submit"] {
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
+/* État de la force : repère monospace lime */
+.register-form #password-status {
+    margin: 0.6rem 0 0.35rem;
+    color: var(--lime);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 #password-rules {
-    padding-left: 20px;
+    margin: 0;
+    padding-left: 1.25rem;
     font-size: 0.875rem;
     color: var(--muted);
 }
 
 #password-rules li {
-    margin-bottom: 5px;
+    margin-bottom: 0.25rem;
 }
 
 #password-rules .rule-valid {
     color: var(--lime);
-    font-weight: bold;
+    font-weight: 700;
+}
+
+/* Connexion / Inscription : tablette et mobile, titre puis carte */
+@media (max-width: 1024px) {
+    .auth,
+    .auth .register-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .register-section.auth {
+        max-width: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .auth-card {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .auth-card h2 {
+        font-size: 1.75rem;
+    }
 }
 
 
@@ -1404,18 +1480,6 @@ main section.error {
         font-size: 2.75rem;
     }
 
-    .register-container {
-        gap: 0;
-    }
-    .item1{
-        padding-top: 0;
-    }
-
-    .item1{
-        padding-top: 1rem;
-        border-right: none;
-        border-bottom: 1px solid var(--gray);
-    }
 }
 
 
@@ -1442,15 +1506,6 @@ main section.error {
         font-size: 1.25rem;
     }
 
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .item1{
-        padding-top: 1rem;
-        border-right: none;
-        border-bottom: 1px solid var(--gray);
-    }
 
 }
 

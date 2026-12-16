@@ -7,14 +7,17 @@ class RegisterView
     public  function show(): void
     {
         ob_start();?>
-<section class="register-section">
+<section class="register-section auth">
     <div class="register-container">
-        <div class="item1">
-            <h1>Inscription</h1>
-            <h2>L'aventure commence ici !</h2>
-            <p>Inscrit toi pour pouvoir participer au jeu et pouvoir sauvegarder ta progression.</p>
+        <div class="item1 auth-intro">
+            <p class="eyebrow">CyberCigales / Nouvel accès</p>
+            <h1>L'aventure commence ici !</h1>
+            <p>Une porte à ouvrir. Un univers à explorer.</p>
         </div>
-        <div class="item2">
+        <div class="item2 auth-card">
+            <p class="eyebrow">Votre accès à l’univers</p>
+            <h2>Inscription</h2>
+            <p>Inscrit toi pour pouvoir participer au jeu et pouvoir sauvegarder ta progression.</p>
             <form class="register-form" method="POST" action="index.php?action=register">
                 <input type="hidden" name="csrf_token" value="<?=htmlspecialchars($this->csrfToken); ?>">
                 <?php if (isset($this->errors['global'])) :?>
@@ -73,8 +76,9 @@ class RegisterView
                         <p><?= htmlspecialchars($this->errors['password']) ?></p>
                     <?php endif; ?>
                 </div>
-                <input type="submit" value="M'inscrire" class="btn">
+                <input type="submit" value="M'inscrire" class="btn btn-violet">
             </form>
+            <p class="auth-links">Déjà inscrit ? <a href="index.php?action=login">Se connecter</a></p>
         </div>
     </div>
 </section>
