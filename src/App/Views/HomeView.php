@@ -147,17 +147,18 @@ class HomeView
         <h2>Nos Services</h2>
         <div class="services-grid">
             <div class="service-card">
-                <img src="/Assets/Images/image1.webp" alt="Illustration Service 1" class="service-img" loading="lazy">
+                <!-- Icônes : Lucide (licence ISC) -->
+                <svg class="service-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
                 <h3>Initiation à la Cybersécurité</h3>
                 <p>Apprenez les bases de la cybersécurité à travers nos jeux ludiques.</p>
             </div>
             <div class="service-card">
-                <img src="Assets/Images/image2.webp" alt="Illustration Service 2" class="service-img" loading="lazy">
+                <svg class="service-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
                 <h3>Jeux de Cybersécurité</h3>
                 <p>Participez à nos jeux de cybersécurité pour mettre vos compétences à l'épreuve.</p>
             </div>
             <div class="service-card">
-                <img src="/Assets/Images/image3.webp" alt="Illustration Service 3" class="service-img" loading="lazy">
+                <svg class="service-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <h3>Cohésion d'Équipe</h3>
                 <p>Renforcez la collaboration et la communication au sein de votre équipe à travers nos activités de cybersécurité.</p>
             </div>
@@ -172,7 +173,9 @@ class HomeView
             <p>CyberScape est une plateforme dédiée à l'apprentissage de la cybersécurité à travers des jeux ludiques. Notre objectif est de rendre l'apprentissage de la cybersécurité accessible pour tous. Site conçu dans le cadre du projet développement web et de la SAE 2ème année.</p>
         </div>
         <div class="about-media">
-            <img src="/Assets/Images/favicon.png" alt="Logo CyberScape" class="about-img" loading="lazy">
+            <p class="about-label">Dossier / Marque</p>
+            <p class="about-logo">Cyber<span>Scape</span></p>
+            <p class="about-tagline">La cybersécurité entre en jeu</p>
         </div>
     </section>
 

@@ -1010,12 +1010,19 @@ footer a:hover {
     padding: 1.5rem;
 }
 
-.service-img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 6px;
+/* Icône de service (rose, violet clair, lime) */
+.service-icon {
+    display: block;
     margin-bottom: 1rem;
+    color: var(--pink);
+}
+
+.service-card:nth-child(2) .service-icon {
+    color: var(--violet-light);
+}
+
+.service-card:nth-child(3) .service-icon {
+    color: var(--lime);
 }
 
 .service-card h3 {
@@ -1035,21 +1042,55 @@ footer a:hover {
     align-items: center;
 }
 
+/* Carte « marque » : Cyber + Scape */
 .about-media {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 0.75rem;
     background: var(--card);
     border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card) var(--violet-light);
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
 }
 
-.about-img {
-    max-width: 100%;
-    max-height: 200px;
-    object-fit: contain;
+.about-media p {
+    margin: 0;
+}
+
+.about-label,
+.about-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.about-label {
+    color: var(--violet-light);
+}
+
+.about-tagline {
+    color: var(--ink);
+}
+
+.about-logo {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.about-logo span {
+    background: var(--violet);
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    margin-left: 0.15rem;
 }
 
 /* --- Appel final --- */
