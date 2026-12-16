@@ -8,9 +8,12 @@ class SitemapView
     {
         ob_start();
         ?>
-        <section>
-            <h2>Les pages du site</h2>
+        <section class="sitemap">
+            <p class="eyebrow">Orientation / CyberCigales</p>
+            <h1>Les pages du site</h1>
+            <p class="subtitle">Chaque porte, au bon endroit.</p>
 
+            <div class="sitemap-card">
             <?php if ($page === 1): ?>
                 <ul>
                     <li><a href="index.php">Accueil</a></li>
@@ -25,14 +28,15 @@ class SitemapView
                     <li><a href="index.php?action=sitemap">Plan du site</a></li>
                 </ul>
             <?php endif; ?>
+            </div>
 
-            <nav class="pagination">
+            <nav class="pagination" aria-label="Pages du plan du site">
                 <?php if ($page > 1): ?>
-                    <a href="?action=sitemap&page_num=<?= $page - 1; ?>">&laquo; Précédent</a>
+                    <a href="?action=sitemap&page_num=<?= $page - 1; ?>" class="btn btn-secondary">&laquo; Précédent</a>
                 <?php endif; ?>
                 <span>Page <?= $page; ?> / <?= $totalPages; ?></span>
                 <?php if ($page < $totalPages): ?>
-                    <a href="?action=sitemap&page_num=<?= $page + 1; ?>">Suivant &raquo;</a>
+                    <a href="?action=sitemap&page_num=<?= $page + 1; ?>" class="btn">Suivant &raquo;</a>
                 <?php endif; ?>
             </nav>
         </section>

@@ -1422,6 +1422,200 @@ p.auth-links {
 
 
 /* =====================================================
+   EN-TÊTE DE PAGE (repère + titre + sous-titre)
+   ===================================================== */
+
+.page-head {
+    margin-bottom: 2.5rem;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   PAGE : MENTIONS LÉGALES
+   Sommaire à gauche (desktop), sections numérotées en cartes
+   ===================================================== */
+
+.legal-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.legal-toc {
+    position: sticky;
+    top: 1.5rem;
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
+    padding: 1.5rem;
+}
+
+.legal-toc ol {
+    counter-reset: toc;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.legal-toc li {
+    counter-increment: toc;
+}
+
+.legal-toc a {
+    display: flex;
+    gap: 0.6rem;
+    min-height: 44px;
+    align-items: center;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.legal-toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--lime);
+}
+
+.legal-toc a:hover {
+    color: var(--pink);
+}
+
+.legal {
+    counter-reset: legal;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.legal-card {
+    counter-increment: legal;
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
+    padding: 1.75rem 2rem;
+    scroll-margin-top: 1.5rem;
+}
+
+/* Numéro de section en monospace lime */
+.legal-card h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-size: 1.625rem;
+}
+
+.legal-card h2::before {
+    content: counter(legal, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--lime);
+}
+
+.legal-card p:last-child {
+    margin-bottom: 0;
+}
+
+.back {
+    margin-top: 2.5rem;
+}
+
+/* Tablette et mobile : le sommaire est masqué, comme dans la maquette */
+@media (max-width: 1024px) {
+    .legal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-toc {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .legal-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .legal-card h2 {
+        font-size: 1.375rem;
+    }
+}
+
+
+/* =====================================================
+   PAGE : PLAN DU SITE
+   ===================================================== */
+
+.sitemap-card {
+    max-width: 720px;
+    margin-top: 2rem;
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
+    padding: 1rem 2rem;
+}
+
+.sitemap-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sitemap-card li {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray);
+    color: var(--muted);
+}
+
+.sitemap-card li:last-child {
+    border-bottom: none;
+}
+
+.sitemap-card a {
+    color: var(--ink);
+    font-size: 1.125rem;
+}
+
+.sitemap-card a:hover {
+    color: var(--pink);
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.pagination span {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+@media (max-width: 767px) {
+    .sitemap-card {
+        padding: 0.5rem 1.25rem;
+    }
+}
+
+
+/* =====================================================
    PAGE : PROFIL
    ===================================================== */
 
