@@ -735,11 +735,10 @@ footer a:hover {
     padding: 0 0.15em;
 }
 
-.hero h1 .underline {
-    text-decoration: underline;
-    text-decoration-color: var(--pink);
-    text-decoration-thickness: 5px;
-    text-underline-offset: 6px;
+/* Trait rose sous « 40 minutes » : une bordure, pas un soulignement
+   (un texte souligné ressemble à un lien) */
+.hero h1 .highlight {
+    border-bottom: 5px solid var(--pink);
 }
 
 .hero-lead {

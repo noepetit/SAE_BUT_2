@@ -13,7 +13,7 @@ class HomeView
     <section class="hero">
         <div class="hero-text">
             <p class="stamp">Affaire n°001 · Urgent</p>
-            <h1>Son compte a été <mark>volé.</mark> Vous avez <span class="underline">40 minutes</span> pour le sauver.</h1>
+            <h1>Son compte a été <mark>volé.</mark> Vous avez <span class="highlight">40 minutes</span> pour le sauver.</h1>
             <p class="hero-lead">GHOST-404 a pris le contrôle du compte TikTok d’Helena. Rassemblez les indices et récupérez son compte avant qu’il ne publie tout.</p>
             <div class="home-btn">
                 <a href="index.php?action=escapeGame" class="btn btn-violet">Lancer l’escape game</a>
@@ -174,7 +174,7 @@ class HomeView
         </div>
         <div class="about-media">
             <p class="about-label">Dossier / Marque</p>
-            <p class="about-logo">Cyber<span>Scape</span></p>
+            <div class="about-logo" role="img" aria-label="Logo CyberScape">Cyber<span>Scape</span></div>
             <p class="about-tagline">La cybersécurité entre en jeu</p>
         </div>
     </section>
