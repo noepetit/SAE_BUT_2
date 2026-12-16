@@ -21,7 +21,7 @@ class SitemapView
                 <ul>
                     <li><a href="index.php?action=forgotPassword">Mot de passe oublié</a></li>
                     <li>Nouveau mot de passe : accessible avec le lien reçu par e-mail.</li>
-                    <li><a href="index.php?action=profil">Mon profil — connexion nécessaire</a></li>
+                    <li><a href="index.php?action=profile">Mon profil — connexion nécessaire</a></li>
                     <li><a href="index.php?action=sitemap">Plan du site</a></li>
                 </ul>
             <?php endif; ?>
