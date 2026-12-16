@@ -14,15 +14,16 @@ class ForgotPasswordView
     {
         ob_start();
         ?>
-        <section>
-            <h2>Mot de passe oublié</h2>
+        <section class="auth-single auth-card">
+            <p class="eyebrow">Votre accès à l’univers</p>
+            <h1>Mot de passe oublié</h1>
             <p>Entrez l'adresse email de votre compte pour recevoir un lien.</p>
 
             <?php if (isset($this->errors['global'])) : ?>
-                <p><?= htmlspecialchars($this->errors['global']) ?></p>
+                <p class="err" role="alert"><?= htmlspecialchars($this->errors['global']) ?></p>
             <?php endif; ?>
             <?php if ($this->message !== '') : ?>
-                <p><?= htmlspecialchars($this->message) ?></p>
+                <p class="suc" role="status"><?= htmlspecialchars($this->message) ?></p>
             <?php endif; ?>
 
             <form action="index.php?action=forgotPassword" method="POST">
@@ -30,9 +31,9 @@ class ForgotPasswordView
                 <label for="email">Adresse e-mail</label>
                 <input type="email" id="email" name="email" maxlength="255" autocomplete="email"
                        value="<?= htmlspecialchars($this->email) ?>" required>
-                <button type="submit">Recevoir le lien</button>
+                <button type="submit" class="btn btn-violet">Recevoir le lien</button>
             </form>
-            <p><a href="index.php?action=login">Retour à la connexion</a></p>
+            <p class="auth-links"><a href="index.php?action=login">Retour à la connexion</a></p>
         </section>
         <?php
         (new Layout('Mot de passe oublié - CyberScape', ob_get_clean()))->show();

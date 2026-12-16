@@ -28,18 +28,19 @@ class ResetPasswordView
         ob_start();
         ?>
 
-        <section>
-            <h2>Nouveau mot de passe</h2>
+        <section class="auth-single auth-card">
+            <p class="eyebrow">Votre accès à l’univers</p>
+            <h1>Nouveau mot de passe</h1>
 
             <?php if ($this->success) : ?>
 
-                <p>Votre mot de passe a été modifié.</p>
-                <a href="index.php?action=login">Se connecter</a>
+                <p class="suc" role="status">Votre mot de passe a été modifié.</p>
+                <a href="index.php?action=login" class="btn btn-violet">Se connecter</a>
 
             <?php else : ?>
 
                 <?php if (isset($this->error['global'])) : ?>
-                    <p>
+                    <p class="err" role="alert">
                         <?= htmlspecialchars($this->error['global']) ?>
                     </p>
                 <?php endif; ?>
@@ -108,10 +109,10 @@ class ResetPasswordView
                         >
                     </div>
 
-                    <button type="submit">Modifier mon mot de passe</button>
+                    <button type="submit" class="btn btn-violet">Modifier mon mot de passe</button>
                 </form>
 
-                <p>
+                <p class="auth-links">
                     <a href="index.php?action=forgotPassword">
                         Demander un nouveau lien
                     </a>

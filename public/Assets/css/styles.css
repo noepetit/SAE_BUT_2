@@ -1616,8 +1616,58 @@ p.auth-links {
 
 
 /* =====================================================
+   PAGES : MOT DE PASSE OUBLIÉ / NOUVEAU MOT DE PASSE
+   Une seule carte centrée (même style que la connexion)
+   ===================================================== */
+
+.auth-single {
+    max-width: 620px;
+    margin: 1rem auto 0;
+}
+
+.auth-single h1 {
+    font-size: 2.5rem;
+}
+
+.auth-single form {
+    margin-top: 1.5rem;
+}
+
+.auth-single form button {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Aides sous les champs */
+.auth-single form p {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+}
+
+.auth-single .err,
+.auth-single .suc {
+    margin-top: 1rem;
+}
+
+@media (max-width: 767px) {
+    .auth-single h1 {
+        font-size: 1.875rem;
+    }
+}
+
+
+/* =====================================================
    PAGE : PROFIL
    ===================================================== */
+
+.profile {
+    max-width: 820px;
+}
+
+.profile h2 {
+    margin-top: 2.5rem;
+    font-size: 1.625rem;
+}
 
 .profile-card,
 .profile-update {
@@ -1625,13 +1675,43 @@ p.auth-links {
     border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card) var(--gray);
-    padding: 2rem;
+    padding: 1.75rem 2rem;
     margin-bottom: 2rem;
     font-size: 1rem;
 }
+
+.profile-card {
+    box-shadow: var(--shadow-card) var(--violet-light);
+}
+
+/* Lignes « Prénom : … » séparées par un trait */
+.profile-card p {
+    margin: 0;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--gray);
+    color: var(--ink);
+}
+
+.profile-card p:last-child {
+    border-bottom: none;
+}
+
+.profile-card strong {
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.profile-card a {
+    color: var(--ink);
+}
+
 .profile-update label {
     font-size: 1rem;
-    color: var(--muted);
+    color: var(--ink);
+}
+
+.profile-update form button {
+    align-self: flex-start;
 }
 
 /* Bouton de suppression : rouge, texte sombre */
@@ -1640,7 +1720,8 @@ form button.btn-danger,
     background: var(--red);
     color: var(--deep);
     box-shadow: var(--shadow-btn) var(--red);
-    margin-top: 1.5rem;
+    margin-top: 1rem;
+    align-self: flex-start;
 }
 
 form button.btn-danger:hover,
@@ -1653,14 +1734,37 @@ form button.btn-danger:active,
     box-shadow: 0 0 0 var(--red);
 }
 
+@media (max-width: 767px) {
+    .profile-card,
+    .profile-update {
+        padding: 1.25rem;
+    }
+
+    .profile-update form button,
+    form button.btn-danger {
+        width: 100%;
+    }
+}
+
 
 /* =====================================================
-   PAGE : ERREUR
+   PAGE : ERREUR (404 / 500)
    ===================================================== */
 
 main section.error {
+    max-width: 620px;
+    margin: 2rem auto 0;
+    padding: 2.5rem 2rem;
     text-align: center;
-    padding-top: 4rem;
+    box-shadow: var(--shadow-card) var(--red);
+}
+
+main section.error .eyebrow {
+    color: var(--red);
+}
+
+main section.error .btn {
+    margin-top: 0.5rem;
 }
 
 
