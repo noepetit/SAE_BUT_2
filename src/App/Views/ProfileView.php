@@ -10,8 +10,9 @@ class ProfileView
     {
         ob_start();
         ?>
-        <section>
-            <h1><strong>Mon Profil</strong></h1>
+        <section class="profile">
+            <p class="eyebrow">Votre espace</p>
+            <h1>Mon Profil</h1>
             <?php if ($this->error != null) : ?>
                 <p class="err"><?= htmlspecialchars($this->error)?></p>
             <?php endif; ?>
@@ -24,7 +25,7 @@ class ProfileView
                 <p><strong>Email :</strong><a> <?= htmlspecialchars($this->user->email) ?></a></p>
                 <p><strong>Pseudo :</strong><a> <?= htmlspecialchars($this->user->username) ?></a></p>
             </div>
-            <h2><strong>Modification Profile :</strong></h2>
+            <h2>Modification Profile :</h2>
             <div class="profile-update">
                 <form method="post" action="index.php?action=profile">
                     <label for="username"><strong>Pseudo :</strong></label>

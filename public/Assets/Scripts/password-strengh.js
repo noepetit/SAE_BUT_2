@@ -42,11 +42,11 @@ function updatePasswordStrength() {
     }
 
     if (score <= 1) {
-        passwordBar.style.backgroundColor = "#b91c1c";
+        passwordBar.style.backgroundColor = "var(--red)";
     } else if (score === 2) {
-        passwordBar.style.backgroundColor = "#b45309";
+        passwordBar.style.backgroundColor = "var(--pink)";
     } else {
-        passwordBar.style.backgroundColor = "#15803d";
+        passwordBar.style.backgroundColor = "var(--lime)";
     }
 
     if (score < 3) {
