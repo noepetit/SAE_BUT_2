@@ -19,6 +19,7 @@ public function show(): void
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Notre site présente une description d'un jeu ludique autour de la cybersécurité">
     <title><?= htmlspecialchars($this->title); ?></title>
+    <link rel="preload" href="/Assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/Assets/css/styles.css">
     <link rel="icon" type="image/png" href="/Assets/Images/favicon.png">
     <script src="/Assets/Scripts/scroll-to-top.js" defer></script>

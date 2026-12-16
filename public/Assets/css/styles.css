@@ -1,23 +1,52 @@
 /* =====================================================
+   POLICES (hébergées sur le site, sous-ensemble latin)
+   Inter et JetBrains Mono : licence SIL OFL 1.1, voir /Assets/fonts/
+   ===================================================== */
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+
+/* =====================================================
    GLOBAL
    ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-    --bg: #0F172A;            /* Bleu nuit grisé : fond de la page, du header, du footer et des champs de formulaire */
-    --bg-card: #06163B;       /* Bleu marine : fond des cartes (.service-card, .profile-card) et du bouton .scrollTop */
-    --border: #1a2f6b;        /* Bleu foncé : traits de séparation et bordures (cartes, champs, header, footer, menu mobile) */
-    --blue: #0048AD;          /* Bleu soutenu : fond des boutons, bordure des champs au focus */
-    --blue-hover: #4a95ff;    /* Bleu clair : fond des boutons au survol */
-    --cyan: #3cc8ff;          /* Cyan (accent) : liens au survol, trait sous le menu, flèche du .scrollTop */
-    --text: #ffffff;          /* Blanc : texte principal, titres, texte des boutons */
-    --text-muted: #8fa4d4;    /* Bleu-gris clair : paragraphes, liens du menu, footer, placeholders */
-    --danger: #7b0000;        /* Rouge sombre : bouton de suppression (.btn-danger) */
-    --danger-hover: #b00020;  /* Rouge vif : bouton de suppression au survol */
-    --success: #2ecc71;       /* Vert : messages de succès (.suc), règles de mot de passe validées */
-    --error: #ff5c5c;         /* Rouge clair : messages d'erreur (.err), barre de force du mot de passe */
+    /* Couleurs (maquette CyberScape) */
+    --bg: #0E1218;            /* Fond de page */
+    --card: #1A212B;          /* Fond des cartes */
+    --deep: #05070A;          /* Fond très sombre : champs, console, bandeau, texte sur rose et lime */
+    --ink: #F4F4EE;           /* Texte principal et bordures */
+    --muted: #E4E8EE;         /* Texte secondaire */
+    --pink: #FF4FA3;          /* Boutons d'action, liens, page active */
+    --violet: #5538E0;        /* Bloc « Scape » du logo */
+    --violet-light: #8B73FF;  /* Ombres, chiffres, bordures secondaires, focus des champs */
+    --lime: #C6FF3D;          /* Repères en monospace, badges, messages de succès */
+    --red: #FF6B6B;           /* Alertes et erreurs */
+    --gray: #8896A8;          /* Éléments désactivés, séparateurs */
+
+    /* Typographie */
+    --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* Formes */
+    --border-width: 3px;
     --radius: 8px;
+    --shadow-card: 7px 7px 0;
+    --shadow-btn: 5px 5px 0;
     --container: 1200px;
 }
 
@@ -25,87 +54,277 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1rem;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     line-height: 1.6;
+}
+
+::selection {
+    background: var(--lime);
+    color: var(--deep);
 }
 
 /* Titres communs à toutes les pages */
 h1, h2, h3 {
-    font-weight: 600;
+    font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1.15;
     margin: 0 0 0.75rem;
+    color: var(--ink);
 }
 
 h1 {
-    font-size: 3rem;
-    line-height: 1.1;
-    font-weight: 700;
+    font-size: 3.375rem;   /* 54px */
+    line-height: 1.05;
 }
 
 h2 {
-    font-size: 1.8rem;
+    font-size: 2.125rem;   /* 34px */
 }
 
 h3 {
-    font-size: 1.1rem;
+    font-size: 1.375rem;   /* 22px */
 }
 
 p {
     margin: 0 0 1rem;
-    color: var(--text-muted);
+    color: var(--muted);
+}
+
+small {
+    font-size: 0.8125rem;  /* 13px minimum */
 }
 
 a {
-    color: var(--text);
+    color: var(--pink);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 a:hover {
-    color: var(--cyan);
+    color: var(--ink);
 }
 
-/* Boutons */
+img {
+    max-width: 100%;
+}
+
+/* Focus visible pour tous les éléments interactifs */
+:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Repère monospace lime au-dessus des titres (ex. « 01 / LE TERRAIN DE JEU ») */
+.eyebrow {
+    display: block;
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lime);
+}
+
+
+/* =====================================================
+   BOUTONS
+   .btn = principal (rose) ; .btn-secondary ; .btn-lime ; .btn-violet
+   ===================================================== */
+
 form button,
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.8rem 1.5rem;
-    background: var(--blue);
-    color: var(--text);
-    border: 1px solid var(--blue);
+    min-height: 48px;
+    padding: 0.7rem 1.5rem;
+    background: var(--pink);
+    color: var(--deep);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
+    box-shadow: var(--shadow-btn) var(--pink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
     cursor: pointer;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 form button:hover,
 .btn:hover {
-    background: var(--blue-hover);
-    color: var(--text);
-    box-shadow: 0 0 20px rgba(31, 123, 255, 0.45);
+    color: var(--deep);
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--pink);
 }
 
-/* Messages d'erreur / succès */
+form button:active,
+.btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--pink);
+}
+
+form button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 4px;
+}
+
+.btn-secondary {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-btn) var(--violet-light);
+}
+
+.btn-secondary:hover {
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--violet-light);
+}
+
+.btn-secondary:active {
+    box-shadow: 0 0 0 var(--violet-light);
+}
+
+.btn-lime {
+    background: var(--lime);
+    color: var(--deep);
+    box-shadow: var(--shadow-btn) var(--lime);
+}
+
+.btn-lime:hover {
+    box-shadow: 3px 3px 0 var(--lime);
+}
+
+.btn-lime:active {
+    box-shadow: 0 0 0 var(--lime);
+}
+
+.btn-violet {
+    background: var(--violet);
+    color: var(--ink);
+    box-shadow: var(--shadow-btn) var(--violet-light);
+}
+
+.btn-violet:hover {
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--violet-light);
+}
+
+.btn-violet:active {
+    box-shadow: 0 0 0 var(--violet-light);
+}
+
+/* Bouton désactivé (ex. « Équipe complète ») */
+form button:disabled,
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    background: var(--card);
+    color: var(--gray);
+    border-color: var(--gray);
+    box-shadow: var(--shadow-btn) var(--gray);
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =====================================================
+   CARTES, BADGES, BARRE DE PROGRESSION
+   ===================================================== */
+
+.card {
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
+    padding: 1.5rem;
+}
+
+.card-pink   { box-shadow: var(--shadow-card) var(--pink); }
+.card-violet { box-shadow: var(--shadow-card) var(--violet-light); }
+.card-lime   { box-shadow: var(--shadow-card) var(--lime); }
+.card-red    { box-shadow: var(--shadow-card) var(--red); }
+
+/* Badge : pilule lime, texte noir */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    background: var(--lime);
+    color: var(--deep);
+    border: 2px solid var(--lime);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Variante contour (ex. « 40-60 min ») */
+.badge-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+/* Barre de progression : 14px, bordure claire, remplissage rose */
+.progress {
+    width: 100%;
+    height: 14px;
+    background: var(--deep);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--pink);
+}
+
+
+/* =====================================================
+   MESSAGES D'ERREUR / SUCCÈS
+   (la couleur n'est jamais la seule information : le texte reste explicite)
+   ===================================================== */
+
 .err {
-    color: var(--error);
+    color: var(--red);
+    font-weight: 600;
 }
 
 .suc {
-    color: var(--success);
+    color: var(--lime);
+    font-weight: 600;
 }
 
 
@@ -115,7 +334,7 @@ form button:hover,
 
 header {
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gray);
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -130,7 +349,7 @@ header .site-title {
     font-size: 2rem;
     font-weight: 500;
     letter-spacing: 0.2em;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .nav-menu {
@@ -141,23 +360,23 @@ header .site-title {
 
 .nav-menu a {
     font-size: 1rem;
-    color: var(--text-muted);
+    color: var(--muted);
     padding: 0.25rem 0;
     border-bottom: 2px solid transparent;
 }
 
 /* Survol des liens simples */
 .nav-menu a:not(.btn):hover {
-    color: var(--text);
-    border-bottom-color: var(--cyan);
+    color: var(--ink);
+    border-bottom-color: var(--pink);
 }
 
 /* Bouton "Inscription" du header */
 .nav-menu a.btn {
     padding: 0.5rem 1.1rem;
     font-size: 1rem;
-    color: var(--text);
-    border: 1px solid var(--blue);
+    color: var(--ink);
+    border: 1px solid var(--violet-light);
 }
 
 /* Menu burger (visible uniquement sur mobile, voir le media 768px) */
@@ -182,20 +401,9 @@ header .site-title {
     display: block;
     width: 100%;
     height: 3px;
-    background-color: var(--text);
+    background-color: var(--ink);
     border-radius: 2px;
     transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.burger-btn .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    background: none;
 }
 
 /* =====================================================
@@ -225,15 +433,15 @@ main section:last-of-type {
 
 footer {
     background: var(--bg);
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
+    border-top: 1px solid var(--gray);
+    color: var(--muted);
     text-align: center;
     padding: 2rem;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
 }
 
 footer a {
-    color: var(--text-muted);
+    color: var(--muted);
     text-decoration: underline;
 }
 
@@ -248,12 +456,12 @@ footer a {
     right: 2rem;
     width: 3rem;
     height: 3rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--gray);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg-card);
+    background: var(--card);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -262,7 +470,7 @@ footer a {
 }
 
 .scrollTop .arrow {
-    border: solid var(--cyan);
+    border: solid var(--pink);
     border-width: 0 2px 2px 0;
     padding: 4px;
     transform: rotate(-135deg);
@@ -291,7 +499,7 @@ footer a {
 /* Section mini jeux*/
 .miniGames-section {
     padding-top: 2.5rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gray);
 
 }
 .miniGames-container {
@@ -304,22 +512,18 @@ footer a {
     display: flex;
     flex-direction: column;
     flex: 1;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
-    padding: 0.8rem 1.5rem;
+    box-shadow: var(--shadow-card) var(--gray);
+    padding: 1.25rem 1.5rem;
     gap: 1rem;
-    transition: border-color 0.3s ease, background-color 0.4s ease;
-}
-.miniGames-btn:hover {
-    border-color: var(--blue-hover);
-    background: #152C56;
 }
 
 .miniGames-btn  h3{
     font-size: 1.7rem;
-    color: var(--text);
-    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    border-bottom: 1px solid var(--gray);
 }
 
 
@@ -327,7 +531,7 @@ footer a {
 .services-section,
 .about-section {
     padding-top: 2.5rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gray);
 }
 
 /* Nos Services */
@@ -341,9 +545,10 @@ footer a {
 .service-card {
     display: flex;
     flex-direction: column;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
     padding: 1.5rem;
 }
 
@@ -399,42 +604,62 @@ form {
 }
 
 form label {
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
     margin-bottom: 0.35rem;
     display: block;
 }
 
-form input {
+/* Champs : fond très sombre, bordure 3px, focus violet clair, erreur rouge */
+form input:not([type="hidden"]):not([type="submit"]),
+form textarea,
+form select {
     width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border);
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
-    background: var(--bg);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.9rem;
+    background: var(--deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
 }
 
-form input::placeholder {
-    color: var(--text-muted);
+form input::placeholder,
+form textarea::placeholder {
+    color: var(--gray);
+    opacity: 1;
 }
 
-form input:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(31, 123, 255, 0.2);
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: 3px solid var(--violet-light);
+    outline-offset: 2px;
+    border-color: var(--violet-light);
+}
+
+form input[aria-invalid="true"],
+form input.is-invalid {
+    border-color: var(--red);
+}
+
+/* Bouton d'envoi sous forme d'input (formulaire d'inscription) */
+form input[type="submit"] {
+    width: auto;
 }
 
 .login-container {
     display: flex;
     flex-direction: column;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
     padding: 1.5rem;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .login-container button {
@@ -458,7 +683,7 @@ form input:focus {
 }
 
 .item1{
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gray);
 }
 
 .item1 h2{
@@ -469,9 +694,10 @@ form input:focus {
     width: 80%;
     margin-top: 1.5rem;
     align-self: center;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
     padding: 1.5rem;
 }
 
@@ -489,27 +715,28 @@ form input:focus {
     display: flex;
     flex-direction: column;
 }
-/* Indicateur de force du mot de passe */
+/* Indicateur de force du mot de passe (même rendu que .progress) */
 .password-meter {
     width: 100%;
-    height: 6px;
+    height: 14px;
     margin-top: 10px;
-    background-color: var(--border);
-    border-radius: 5px;
+    background-color: var(--deep);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
     overflow: hidden;
 }
 
 #password-bar {
     width: 0;
     height: 100%;
-    background-color: var(--error);
+    background-color: var(--pink);
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 #password-rules {
     padding-left: 20px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-size: 0.875rem;
+    color: var(--muted);
 }
 
 #password-rules li {
@@ -517,7 +744,7 @@ form input:focus {
 }
 
 #password-rules .rule-valid {
-    color: var(--success);
+    color: var(--lime);
     font-weight: bold;
 }
 
@@ -528,28 +755,36 @@ form input:focus {
 
 .profile-card,
 .profile-update {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: var(--border-width) solid var(--ink);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-card) var(--gray);
     padding: 2rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     font-size: 1rem;
 }
 .profile-update label {
     font-size: 1rem;
-    color: var(--text-muted);
+    color: var(--muted);
 }
 
+/* Bouton de suppression : rouge, texte sombre */
+form button.btn-danger,
 .btn-danger {
-    background: var(--danger);
-    border-color: var(--danger);
+    background: var(--red);
+    color: var(--deep);
+    box-shadow: var(--shadow-btn) var(--red);
     margin-top: 1.5rem;
 }
 
+form button.btn-danger:hover,
 .btn-danger:hover {
-    background: var(--danger-hover);
-    border-color: var(--danger-hover);
-    box-shadow: none;
+    box-shadow: 3px 3px 0 var(--red);
+}
+
+form button.btn-danger:active,
+.btn-danger:active {
+    box-shadow: 0 0 0 var(--red);
 }
 
 
@@ -582,7 +817,7 @@ main section.error {
     }
 
     h1 {
-        font-size: 2.6rem;
+        font-size: 2.75rem;
     }
 
     .services-grid {
@@ -606,7 +841,7 @@ main section.error {
     .item1{
         padding-top: 1rem;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--gray);
     }
 }
 
@@ -623,11 +858,15 @@ main section.error {
     }
 
     h1 {
-        font-size: 2.1rem;
+        font-size: 2.25rem;   /* 36px */
     }
 
     h2 {
-        font-size: 1.5rem;
+        font-size: 1.625rem;  /* 26px */
+    }
+
+    h3 {
+        font-size: 1.25rem;
     }
 
     header {
@@ -681,7 +920,7 @@ main section.error {
         align-items: stretch;
         gap: 0;
         padding-top: 0.5rem;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid var(--gray);
     }
 
     /* Menu ouvert quand la checkbox est cochée */
@@ -703,7 +942,7 @@ main section.error {
 
     .nav-menu a:not(.btn) {
         padding: 0.85rem 0.5rem;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--gray);
     }
 
     /* Bouton Inscription pleine largeur en bas du menu */
@@ -726,7 +965,7 @@ main section.error {
 
     .nav-auth a:not(.btn) {
         border-bottom: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--gray);
     }
 
     .nav-auth a.btn {
@@ -736,7 +975,25 @@ main section.error {
     .item1{
         padding-top: 1rem;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--gray);
     }
 
+}
+
+/* =====================================================
+   ACCESSIBILITÉ : MOUVEMENTS RÉDUITS
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+    }
 }
